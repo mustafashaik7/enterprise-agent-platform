@@ -7,12 +7,12 @@ the target stack chosen before Day 0 so later ADRs have context.
 
 | Area | Chosen technology | ADR |
 | --- | --- | --- |
-| Model provider | Claude / Anthropic (Claude Code, Cowork) | TODO |
-| Multi-agent orchestration | LangGraph, LangChain, CrewAI | TODO |
+| Model access | Provider-neutral adapter; Claude/Anthropic is the first planned runtime path | TODO |
+| Durable orchestration | LangGraph primary; CrewAI retained as a controlled comparison | TODO |
 | Tool interoperability | Model Context Protocol (MCP) | TODO |
 | Workflow automation | n8n | TODO |
-| Tracing / eval (LLM-native) | LangSmith, Langfuse | TODO |
-| Observability (infra-level) | OpenTelemetry | TODO |
+| Tracing / eval backends | Compare LangSmith and Langfuse behind adapters | TODO |
+| Telemetry contract | OpenTelemetry first; backend-neutral export | TODO |
 | Evaluation & guardrails | NVIDIA NeMo Evaluator/Guardrails, OpenAI Evals | TODO |
 | Skills / context patterns | Hugging Face Skills/Context | TODO |
 | Python packaging | `uv` + `pyproject.toml` | this repo, Day 0 |

@@ -26,8 +26,10 @@ agentic AI platform, designed to eventually support:
 | Path | Purpose |
 | --- | --- |
 | `apps/` | Deployable services (single-agent runtime, multi-agent orchestrator, workflow gateway, MCP gateway) |
-| `platform/` | Shared platform capabilities (harness, context, memory, observability, eval-harness, guardrails, reliability, economics, improvement-loop) |
+| `services/` | Future background workers and scheduled jobs; placeholder only on Day 0 |
+| `platform/` | Shared agent and AI Data capabilities, including harness, semantics, metadata, knowledge graph, context/data products, eventing, AI infrastructure planning, observability, evaluation, security, reliability, and economics |
 | `agents/` | Individual agent definitions (supervisor, support, billing, policy, operations) |
+| `domain-packs/` | Interchangeable domain configurations proving reuse of the shared platform, including the hospitality role-alignment extension |
 | `skills/` | `SKILL.md` capability definitions per domain |
 | `automation/` | n8n workflows and agentic-SDLC automation |
 | `contracts/`, `schemas/` | Interface and data contracts between components |
@@ -40,17 +42,34 @@ agentic AI platform, designed to eventually support:
 | `runbooks/`, `adr/`, `ddr/` | Operational runbooks, Architecture/Design Decision Records |
 | `docs/` | System design, threat model, SLOs, ROI, defense briefs |
 
+The curriculum's role-alignment evidence is documented under
+[`docs/role-alignment/`](docs/role-alignment/README.md). It connects the same
+incremental labs to engineering, platform-product, infrastructure, adoption,
+thought-leadership, and commercialization responsibilities without adding
+Day-0 implementation.
+
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the (placeholder) system design.
 
 ## Quickstart
 
 ```bash
 make setup    # uv sync + install pre-commit hooks
+make doctor   # verify local Day-0 prerequisites
 make check    # lint + typecheck + test
+make day0     # complete local readiness gate
 ```
 
 Copy `.env.example` to `.env` and fill in real values before running anything
 that needs credentials (none of the current skeleton does).
+
+The incremental lab sequence is documented in
+[`docs/lab-roadmap/README.md`](docs/lab-roadmap/README.md). Dependencies for
+agent frameworks and external services are intentionally added by the lab that
+first needs them; Day 0 does not install unused production frameworks.
+
+The complete debranded 10-day intensive is stored in
+[`docs/curriculum/`](docs/curriculum/README.md), alongside the repository it
+will evolve.
 
 ## Engineering standards
 

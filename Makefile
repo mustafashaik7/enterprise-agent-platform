@@ -1,10 +1,20 @@
-.PHONY: setup lint format typecheck test security check precommit clean
+.PHONY: setup doctor lint format typecheck test security check precommit day0 clean
 
 UV := uv
 
 setup: ## Install dependencies and git hooks
 	$(UV) sync --dev
 	$(UV) run pre-commit install
+
+doctor: ## Verify the Day-0 toolchain and required repository controls
+	@command -v $(UV) >/dev/null || (echo "uv is required: https://docs.astral.sh/uv/" && exit 1)
+	@$(UV) run python -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
+	@test -f .env.example
+	@test -f .gitleaks.toml
+	@test -f .pre-commit-config.yaml
+	@test -f .github/workflows/ci.yml
+	@test -f .github/workflows/security.yml
+	@echo "Day-0 toolchain and repository controls are present."
 
 lint: ## Static lint (ruff)
 	$(UV) run ruff check .
@@ -26,6 +36,8 @@ precommit: ## Run all pre-commit hooks against the whole repo
 	$(UV) run pre-commit run --all-files
 
 check: lint typecheck test ## Everything CI checks, run locally
+
+day0: doctor check precommit security ## Full local Day-0 readiness gate
 
 clean: ## Remove caches and build artifacts
 	rm -rf .venv .mypy_cache .ruff_cache .pytest_cache .coverage htmlcov dist build

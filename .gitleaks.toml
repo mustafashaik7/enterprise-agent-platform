@@ -9,14 +9,9 @@ title = "enterprise-agent-platform gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "Placeholders and fixtures that are not real secrets"
+description = "Synthetic security fixtures only; the environment template uses non-secret prose placeholders"
 paths = [
-  '''\.env\.example$''',
   '''tests/.*fixtures/.*''',
-]
-regexes = [
-  '''sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''',
-  '''sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''',
 ]
 
 # TODO(lab: security-hardening): add repo-specific rules/allowlist entries as
