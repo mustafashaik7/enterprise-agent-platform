@@ -5,6 +5,7 @@ code, tests, evals, and operational evidence needed for that day's hypothesis.
 
 | Day | Increment |
 | --- | --- |
+| [0](../daily-learning/day-00.md) | Production-shaped repository skeleton, engineering hygiene, and readiness gate |
 | 1 | Typed harness, semantic vocabulary/contracts, budgets, and baselines |
 | 2 | Ontology, metadata, Context Data Products, Skills, provenance, compaction, and memory boundaries |
 | 3 | LangGraph/n8n/hybrid workflow plus event-driven freshness controls |

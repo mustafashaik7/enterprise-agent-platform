@@ -71,6 +71,10 @@ The complete debranded 10-day intensive is stored in
 [`docs/curriculum/`](docs/curriculum/README.md), alongside the repository it
 will evolve.
 
+Daily objectives, implementation notes, evidence, and exit gates are maintained
+in [`docs/daily-learning/`](docs/daily-learning/README.md), beginning with the
+[Day-0 scaffolding write-up](docs/daily-learning/day-00.md).
+
 ## Engineering standards
 
 - [AGENT_ORCHESTRATION_STANDARD.md](AGENT_ORCHESTRATION_STANDARD.md)
