@@ -12,7 +12,7 @@ jobs:
   placeholder:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: No-op
         run: |
           echo "TODO(later labs): build/publish apps/* images, tag release,"
