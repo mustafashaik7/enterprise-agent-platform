@@ -1,0 +1,23 @@
+# Gitleaks configuration for enterprise-agent-platform.
+# Run in CI via `.github/workflows/security.yml` (gitleaks/gitleaks-action).
+# Locally: `uvx gitleaks detect --source . --verbose` (requires gitleaks on PATH,
+# or use GitHub secret scanning / push protection, enabled on this repo).
+
+title = "enterprise-agent-platform gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders and fixtures that are not real secrets"
+paths = [
+  '''\.env\.example$''',
+  '''tests/.*fixtures/.*''',
+]
+regexes = [
+  '''sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''',
+  '''sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''',
+]
+
+# TODO(lab: security-hardening): add repo-specific rules/allowlist entries as
+# real integrations (n8n, MCP servers, observability exporters) are added.

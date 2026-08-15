@@ -1,0 +1,16 @@
+name: Evals
+
+# Placeholder workflow. No eval harness exists yet — see EVALUATION.md and
+# platform/eval-harness/. Manually triggerable so the workflow is valid CI
+# config from Day 0, but it does no real work.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: No-op
+        run: |
+          echo "TODO(lab: eval-harness): wire up evals/ and platform/eval-harness/"
+          echo "against NeMo Evaluator / OpenAI Evals / LangSmith / Langfuse."

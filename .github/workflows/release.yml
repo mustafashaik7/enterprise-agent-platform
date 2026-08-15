@@ -1,0 +1,19 @@
+name: Release
+
+# Placeholder workflow. No release artifacts exist yet (no packages, no
+# container images). Triggered on version tags so the pipeline shape is in
+# place before there's anything real to release.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No-op
+        run: |
+          echo "TODO(later labs): build/publish apps/* images, tag release,"
+          echo "update CHANGELOG.md, and gate on evals.yml passing."
