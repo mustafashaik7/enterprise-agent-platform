@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
 
 # TODO(lab: security-hardening): add SAST (e.g. CodeQL) and container
 # scanning once apps/* produce real, deployable images.
